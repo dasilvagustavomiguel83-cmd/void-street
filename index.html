@@ -300,11 +300,19 @@ h("a", { href: "#carrinho" }, "Ver carrinho \u2192"))));
 }
 function Cart() {
 const { items, dispatch, total } = useCart();
-const waUrl = () => {
+const [done, setDone] = useState(null);
+const finish = async () => setDone(await createCheckout(items, total));
+const wa = () => {
 const lines = items.map((i) => `${i.qty}x ${i.product.name} (${i.color ? i.color + ' - ' : ''}${i.size})`).join('\n');
 const text = `Olá! Quero finalizar meu pedido:\n${lines}\nTotal: ${money(total)}`;
 return `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`;
 };
+if (done)
+return (h("section", { className: "section center" },
+h("h2", null, "Pedido de demonstra\u00E7\u00E3o"),
+h("p", null, "O pagamento online ainda n\u00E3o est\u00E1 integrado. Para concluir, envie o pedido pelo WhatsApp:"),
+h("a", { className: "btn", href: wa(), target: "_blank", rel: "noreferrer" }, "Enviar pelo WhatsApp"),
+h("button", { className: "link", onClick: () => setDone(null) }, "Voltar ao carrinho")));
 if (!items.length)
 return (h("section", { className: "section center" },
 h("h2", null, "Seu carrinho est\u00E1 vazio"),
@@ -331,7 +339,8 @@ h("button", { className: "link", onClick: () => dispatch({ type: 'remove', key: 
 h("div", { className: "total" },
 h("span", null, "Total"),
 h("strong", null, money(total))),
-h("a", { className: "btn", href: waUrl(), target: "_blank", rel: "noreferrer" }, "Finalizar no WhatsApp"),
+h("button", { className: "btn", onClick: finish }, "Finalizar compra"),
+h("a", { className: "btn ghost", href: wa(), target: "_blank", rel: "noreferrer" }, "Enviar direto no WhatsApp"),
 h("button", { className: "link", onClick: () => dispatch({ type: 'clear' }) }, "Esvaziar carrinho")));
 }
 function Contact() {
