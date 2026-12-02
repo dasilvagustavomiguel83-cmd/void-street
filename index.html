@@ -125,18 +125,16 @@ paths.map((d, i) => h("path", { key: 'a' + i, d })),
 dets.map((d, i) => h("path", { key: 'd' + i, d, fill: "none", stroke: "#888", strokeWidth: 1.2 })));
 }
 function SlideImage({ src, alt, product, large, className }) {
-const candidates = Array.isArray(src) ? src : (src ? [src] : []);
-const [attempt, setAttempt] = useState(0);
-useEffect(() => { setAttempt(0); }, [src]);
-const currentSrc = candidates[attempt];
-if (!currentSrc) {
+const [failed, setFailed] = useState(false);
+useEffect(() => { setFailed(false); }, [src]);
+if (!src || failed) {
 return h("div", { className: className || '' }, h(Placeholder, { product: product, large: large }));
 }
 return h("img", {
 className: `pimg ${className || ''}`,
-src: currentSrc,
+src: src,
 alt: alt,
-onError: () => setAttempt((a) => a + 1)
+onError: () => setFailed(true)
 });
 }
 function ProductImage({ product, large, interactive }) {
