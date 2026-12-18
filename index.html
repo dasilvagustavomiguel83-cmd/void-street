@@ -38,7 +38,7 @@ email: 'contato@vyronstreet.com',
 city: 'Brasil (loja 100% online)',
 };
 const money = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const CATEGORIES = ['Todos', 'Conjunto Moletom + Calça', 'Conjunto Camiseta + Short', 'Camisetas', 'Moletons', 'Bermudas', 'Acessórios'];
+const CATEGORIES = ['Todos', 'Conjunto Moletom + Calça', 'Conjunto Camiseta + Short', 'Camisetas', 'Moletons', 'Bermudas', 'Calças'];
 const L = ['P', 'M', 'G', 'GG'];
 const PRODUCTS = [
 { id: 1, name: 'Conjunto Moletom e Calça Vyron Alcatraz', category: 'Conjunto Moletom + Calça', price: 279.9, images: ['7432bdfe-a60c-47b4-8342-3a115365e98a.webp', 'sg-11134201-7req0-m2fp0d7tu6689b.avif'], tone: 0, colors: ['Preto', 'Verde', 'Azul Escuro', 'Azul Céu', 'Preto e Branco', 'Rosa', 'Cinza'], sizes: L, featured: true, isNew: true, description: 'Conjunto moletom flanelado pesado com capuz e calça jogger. Estampa Alcatraz exclusiva e modelagem streetwear.' },
@@ -47,8 +47,8 @@ const PRODUCTS = [
 { id: 4, name: 'SynaWorld American Street Wear manga curta clássica carta logotipo estampado camiseta Casual solta', category: 'Camisetas', price: 139.9, images: ['sg-11134201-825zw-mkcpfwiyslxebf.avif', 'sg-11134201-8260u-mkcpfvhskt1kdc.avif'], tone: 3, colors: ['Preto', 'Vermelho e branco', 'Verde e amarelo', 'Azul e branco', 'Cinza e preto', 'Preto e dourado', 'Bege'], sizes: L, featured: false, isNew: false, description: 'Modelagem ampla, gola reforçada e acabamento premium.' },
 { id: 5, name: 'Moletom Hoodie Dark', category: 'Moletons', price: 199.9, images: ['sg-11134201-82582-muyeavqs0glmca.avif', 'sg-11134201-82584-muyeavrgsf7ndf.avif', 'sg-11134201-8259u-muyeavr3zoxwe2.avif', 'sg-11134201-82585-muyeavr2z669f4.avif', 'sg-11134201-8258z-muyeawtrl1507d.avif', 'sg-11134201-8258c-muyeawtk8ydf7f.avif', 'sg-11134201-82598-muyeawte4f7u42.avif', 'sg-11134201-8259z-muyeawtemolc28.avif'], tone: 0, colors: ['Preto', 'Azul safi', 'Cinza', 'Verde', 'Azul céu', 'Branco', 'Azul marinho', 'Rosa', 'Vermelho'], sizes: L, featured: false, isNew: false, description: 'Moletom flanelado com capuz duplo e bolso canguru.' },
 { id: 6, name: 'Bermuda moletom masculina', category: 'Bermudas', price: 99.9, images: ['br-11134207-7r98o-loo5hjzzfnw295.avif', 'br-11134207-7r98o-loo5hjzze9bm82.avif', 'br-11134207-7r98o-loo5hjzzcur6c0.avif', 'br-11134207-7r98o-loo5hjzzbg6q41.avif'], tone: 2, colors: ['Cinza', 'Chumbo', 'Bege', 'Preto'], sizes: L, featured: true, isNew: false, description: 'Bermuda de moletom masculina com modelagem streetwear, cós ajustável e bolsos laterais.' },
-{ id: 7, name: 'Boné Vyron Strapback', category: 'Acessórios', price: 89.9, tone: 3, sizes: ['Único'], featured: false, isNew: false, description: 'Boné com aba curva e logo bordado.' },
-{ id: 8, name: 'Bag Tática Street', category: 'Acessórios', price: 119.9, tone: 1, sizes: ['Único'], featured: false, isNew: false, description: 'Pochete transversal com zíperes e ajuste regulável.' },
+{ id: 7, name: 'Calça Cargo Streetwear', category: 'Calças', price: 189.9, tone: 3, colors: ['Preto', 'Cinza'], sizes: L, featured: false, isNew: true, description: 'Calça cargo streetwear com bolsos utilitários e modelagem ampla.' },
+{ id: 8, name: 'Calça Moletom Jogger', category: 'Calças', price: 169.9, tone: 1, colors: ['Preto', 'Cinza'], sizes: L, featured: false, isNew: false, description: 'Calça jogger em moletom com cós ajustável e punhos elásticos.' },
 { id: 9, name: 'Conjunto Moletom Synaworld – Estilo Streetwear Hip Hop com Capuz e Letras Exclusivas', category: 'Conjunto Moletom + Calça', price: 289.9, images: ['20250528201221875-920.webp', 'sg-11134201-7rdvi-lz0ybjvopfzgac.avif', 'sg-11134201-7rdwu-lz0ybuteqoqf2e.avif', 'sg-11134201-7rdy2-lz0ybzehzp2id4.avif', 'br-11134207-7r98o-m1tc4ae99ia9c5.avif', 'br-11134207-7r98o-m1tc4ae9awupd1.avif', 'br-11134207-7r98o-m1tc4ae9hxox76.avif', 'br-11134207-7r98o-m1tcrko4ifu278.avif'], tone: 1, colors: ['Cinza', 'Azul', 'Vermelho', 'Verde', 'Preto letra cinza', 'Preto letra verde', 'Preto letra vermelha', 'Preto letra azul'], sizes: L, featured: false, isNew: true, description: 'Conjunto moletom e calça streetwear adicionado ao catálogo.' },
 { id: 10, name: 'Kit Camiseta Bermuda Estilo Y2K Streetwear Unissex Estampa A Fashion Korean Camisa', category: 'Conjunto Camiseta + Short', price: 179.9, images: ['sg-11134201-825ao-mt9o4dd8jgu99b.avif', 'sg-11134201-8258y-mt9o4fib52py5d.avif', 'sg-11134201-8258u-mt9o4fluxe6i12.avif', 'sg-11134201-825a0-mt9o4fihkuf4ed.avif', 'sg-11134201-82590-mt9o4gf0r8jo1f.avif'], soldOutImages: ['sg-11134201-82590-mt9o4gf0r8jo1f.avif'], tone: 2, sizes: L, featured: false, isNew: true, description: 'Kit camiseta e bermuda estilo Y2K streetwear unissex com estampa fashion.' },
 { id: 11, name: 'Camiseta streetwear unissex Corteis 100% Algodão ótima qualidade', category: 'Camisetas', price: 99.9, images: ['sg-11134201-8259r-mqy0y0erg83m98.avif', 'sg-11134201-825a8-mqy0y0lumq6k70.avif', 'sg-11134201-825ae-mqy0y0fc63npb3.avif', 'sg-11134201-825b5-mqy0y0a5mg3pbb.avif', 'sg-11134201-82581-mqy0y0gga3glc1.avif', 'sg-11134201-8259c-mqy0y0ey5ts784.avif', 'sg-11134201-8257w-mqy0y0jv2kngab.avif'], tone: 0, colors: ['Preto', 'Verde militar', 'Off white', 'Cinza chumbo', 'Branco', 'Caqui', 'Azul marinho'], sizes: L, featured: false, isNew: true, description: 'Camiseta streetwear unissex Corteis 100% algodão com ótimo caimento e acabamento.' },
@@ -105,8 +105,7 @@ const ART = {
 Camisetas: ['M30 20 L10 36 L20 52 L30 45 L30 106 L70 106 L70 45 L80 52 L90 36 L70 20 Q50 34 30 20Z'],
 Moletons: ['M34 26 L8 64 L21 72 L30 54 L30 108 L70 108 L70 54 L79 72 L92 64 L66 26 Q50 38 34 26Z'],
 Bermudas: ['M30 22 L70 22 L74 86 L54 86 L50 52 L46 86 L26 86Z'],
-Bag: ['M22 48 Q22 40 30 40 L70 40 Q78 40 78 48 L78 92 Q78 100 70 100 L30 100 Q22 100 22 92Z'],
-Cap: ['M20 76 Q20 36 50 36 Q80 36 80 76Z', 'M16 78 L96 78 Q96 88 66 88 L16 88Z'],
+Calças: ['M32 20 L68 20 L74 114 L54 114 L50 68 L46 114 L26 114Z'],
 };
 const DET = {
 'Conjunto Moletom + Calça': ['M38 46 L62 46 L64 60 L36 60Z'],
@@ -114,8 +113,7 @@ const DET = {
 Camisetas: ['M40 22 Q50 34 60 22'],
 Moletons: ['M40 26 Q50 44 60 26', 'M50 40 L50 62', 'M38 84 L62 84 L66 102 L34 102Z'],
 Bermudas: ['M50 22 L50 52', 'M30 48 L42 48 L42 64 L30 64Z', 'M58 48 L70 48 L70 64 L58 64Z'],
-Bag: ['M22 58 L78 58', 'M46 40 L46 58', 'M54 40 L54 58'],
-Cap: ['M50 36 L50 76'],
+Calças: ['M50 20 L50 68', 'M32 34 L44 34 L44 48 L32 48Z', 'M56 34 L68 34 L68 48 L56 48Z'],
 };
 function Placeholder({ product, large }) {
 return (h("div", { className: `pimg ph tone-${product.tone} ${large ? 'large' : ''}`, role: "img", "aria-label": product.name },
@@ -124,7 +122,7 @@ h("span", null, "VYRON"),
 h("small", null, product.category)));
 }
 function Garment({ product }) {
-const k = product.category === 'Acessórios' ? (/bag/i.test(product.name) ? 'Bag' : 'Cap') : product.category;
+const k = product.category;
 const paths = ART[k] || ART.Camisetas;
 const dets = DET[k] || [];
 return h("svg", { viewBox: "0 0 100 125", width: "58%", fill: "currentColor", "aria-hidden": "true" },
@@ -258,7 +256,7 @@ h("h2", null, "Novidades"),
 h("div", { className: "grid" }, news.map((p) => h(ProductCard, { key: p.id, product: p })))),
 h("section", { className: "section" },
 h("h2", null, "Cole\u00E7\u00F5es"),
-h("div", { className: "collections" }, ['Conjunto Moletom + Calça', 'Conjunto Camiseta + Short', 'Camisetas', 'Moletons', 'Bermudas', 'Acessórios'].map((c) => (h("a", { key: c, className: "collection", href: "#catalogo", onClick: () => pickCat(c) },
+h("div", { className: "collections" }, ['Conjunto Moletom + Calça', 'Conjunto Camiseta + Short', 'Camisetas', 'Moletons', 'Bermudas', 'Calças'].map((c) => (h("a", { key: c, className: "collection", href: "#catalogo", onClick: () => pickCat(c) },
 c,
 " \u2192")))))));
 }
