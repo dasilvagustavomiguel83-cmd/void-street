@@ -32,8 +32,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-title{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(4.4rem,22vw,9.5rem);line-height:.84;letter-spacing:-.04em;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.6)}
 section.hero.grime-hero p.hero-drop,.hero-drop{align-self:flex-start;background:#0b57d0;color:#ffffff !important;padding:5px 10px;font-family:'Archivo Black',Impact,sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-shadow:none !important;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .hero-sub{max-width:460px;font-family:'Archivo Black',Impact,sans-serif;font-size:.82rem;font-weight:400;line-height:1.45;letter-spacing:.06em;text-transform:uppercase;color:#ffffff !important;-webkit-text-stroke:0;paint-order:normal;text-shadow:none !important}
-.hero-bottom{align-items:stretch}
-.hero-cta{width:100%;text-align:center;background:#0b57d0;color:#fff;border:2px solid #0b57d0;padding:15px 28px;font-size:.86rem;letter-spacing:.08em;box-shadow:0 8px 24px rgba(11,87,208,.45)}
+.hero-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+.hero-barcode{display:flex;flex-direction:column;gap:3px;background:rgba(9,12,18,.82);border:1px solid rgba(255,255,255,.22);padding:6px 9px;border-radius:3px;flex:0 0 auto}
+.hero-barcode svg{display:block;height:24px;width:auto}
+.hero-barcode span{font-family:Inter,system-ui,sans-serif;font-size:.58rem;letter-spacing:.18em;color:#fff;line-height:1}
+.hero-cta{width:auto;flex:0 0 auto;text-align:center;background:#0b57d0;color:#fff;border:2px solid #0b57d0;padding:11px 18px;font-size:.76rem;letter-spacing:.08em;box-shadow:0 8px 24px rgba(11,87,208,.45);white-space:nowrap}
 .hero-cta:hover{background:#fff;color:#090c12;border-color:#fff}
 .ph{gap:8px}.ph span{font-size:.95rem;letter-spacing:.3em}.ph.large span{font-size:1.6rem}.thumb .ph span,.thumb .ph small{display:none}
 </style></head>
@@ -257,6 +260,18 @@ h("a", { href: `https://instagram.com/${STORE.instagram}`, target: "_blank", rel
 "@",
 STORE.instagram)));
 }
+function Barcode() {
+const bars = [2,1,3,1,2,4,1,2,1,3,2,1,1,4,2,1,3,1,2,1,3,2,1,2];
+let x = 0;
+return h("div", { className: "hero-barcode", "aria-label": "Código de barras VYRON 2026" },
+h("svg", { viewBox: "0 0 64 24", "aria-hidden": "true" },
+bars.map((w, i) => {
+const rect = i % 2 === 0 ? h("rect", { key: i, x: x, y: 0, width: w, height: 24, fill: "#fff" }) : null;
+x += w + 1;
+return rect;
+})),
+h("span", null, "VYRON · 2026"));
+}
 function HeroBanner() {
 const [imgOk, setImgOk] = useState(true);
 return (h("section", { className: "hero grime-hero", id: "inicio" },
@@ -272,6 +287,7 @@ h("h1", { className: "hero-title" }, "VYRON"),
 h("p", { className: "hero-drop" }, "COLE\u00C7\u00C3O 2026"),
 h("span", { className: "hero-sub" }, "Streetwear minimalista para quem n\u00E3o segue o padr\u00E3o.")),
 h("div", { className: "hero-bottom" },
+h(Barcode, null),
 h("a", { className: "btn hero-cta", href: "#catalogo" }, "Comprar agora"))));
 }
 function Home({ products }) {
